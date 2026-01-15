@@ -1,0 +1,110 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Happy Birthday Sam!</title>
+  <style>
+    body {
+      font-family: Arial, Helvetica, sans-serif;
+      text-align: center;
+      background: linear-gradient(135deg, #ffecd2, #fcb69f);
+      margin: 0;
+      padding: 20px;
+    }
+    h1 {
+      font-size: 2.5rem;
+      margin-bottom: 10px;
+    }
+    p {
+      font-size: 1.1rem;
+    }
+    #score {
+      font-size: 1.5rem;
+      margin: 20px 0;
+    }
+    #game-area {
+      position: relative;
+      height: 60vh;
+      border-radius: 12px;
+      background: rgba(255,255,255,0.4);
+      overflow: hidden;
+    }
+    .balloon {
+      position: absolute;
+      font-size: 2.5rem;
+      cursor: pointer;
+      animation: floatUp 6s linear forwards;
+    }
+    @keyframes floatUp {
+      from { bottom: -50px; }
+      to { bottom: 110%; }
+    }
+    #message {
+      margin-top: 20px;
+      font-size: 1.2rem;
+      font-weight: bold;
+    }
+  </style>
+</head>
+<body>
+
+  <h1>🎉 Happy Birthday, Sam Kruse! 🎉</h1>
+  <p>Click the balloons and cake. The more you click, the older you *don’t* get.</p>
+
+  <div id="score">Score: 0</div>
+
+  <div id="game-area"></div>
+
+  <div id="message"></div>
+
+  <script>
+    const gameArea = document.getElementById("game-area");
+    const scoreEl = document.getElementById("score");
+    const messageEl = document.getElementById("message");
+    let score = 0;
+
+    const messages = [
+      { score: 10, text: "Double digits! Basically an athlete now." },
+      { score: 25, text: "Wow. This is why your thumbs are so strong." },
+      { score: 50, text: "50 points. Officially birthday elite." },
+      { score: 75, text: "You are unstoppable. Please hydrate." },
+      { score: 100, text: "💥 100 POINTS 💥 Early 30s never looked better." }
+    ];
+
+    function spawnBalloon() {
+      const balloon = document.createElement("div");
+      const emojis = ["🎈", "🎂", "🎉", "🍰"];
+      balloon.textContent = emojis[Math.floor(Math.random() * emojis.length)];
+      balloon.className = "balloon";
+      balloon.style.left = Math.random() * 90 + "%";
+      balloon.style.animationDuration = (4 + Math.random() * 3) + "s";
+
+      balloon.onclick = () => {
+        score++;
+        scoreEl.textContent = "Score: " + score;
+        balloon.remove();
+        checkMessages();
+      };
+
+      gameArea.appendChild(balloon);
+
+      setTimeout(() => {
+        if (balloon.parentElement) balloon.remove();
+      }, 7000);
+    }
+
+    function checkMessages() {
+      messages.forEach(m => {
+        if (score === m.score) {
+          messageEl.textContent = m.text;
+        }
+      });
+    }
+
+    setInterval(spawnBalloon, 800);
+  </script>
+
+</body>
+</html>
